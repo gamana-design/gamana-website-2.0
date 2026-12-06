@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+/* ============================================================
+   GAMANA design tokens — three layers (design-system skill):
+   1. Primitives  — brand colours sampled from live artwork (Spec v1.0)
+   2. Semantic    — purpose-named tokens, contrast-checked (WCAG AA)
+   3. Components  — the classes below compose semantic tokens only
+   ============================================================ */
+@theme {
+  /* — primitives — */
+  --color-bone: #f5edda;
+  --color-bone-deep: #ede2c8;
+  --color-ink: #0b0b10;
+  --color-ink-soft: #43434d;
+  --color-ember: #f2691e;
+  --color-gold: #fdad42;
+  --color-lavender: #d0a3c1;
+  --color-lavender-deep: #936486;
+  --color-violet: #541097;
+  --color-magenta: #f6026a;
+  --color-teal: #02b3b3;
+  --color-neelam: #2f3ae0;
+
+  /* — semantic (contrast-verified against their backgrounds) — */
+  --color-fg: var(--color-ink); /* 16.8:1 on bone */
+  --color-fg-muted: #514f4e; /* 6.9:1 on bone — secondary text */
+  --color-fg-faint: #6b675f; /* 4.8:1 on bone — meta/captions ≥12px */
+  --color-fg-inverse: var(--color-bone); /* 16.8:1 on ink */
+  --color-fg-inverse-muted: #9c968b; /* 6.7:1 on ink */
+  --color-accent: var(--color-ember); /* fills; pairs with ink text 6.4:1 */
+  --color-accent-strong: #a84408; /* ember for small text on bone 5.2:1 */
+  --color-accent-fg: var(--color-ink); /* text on ember/gold fills */
+  --color-success: #0b6e6e; /* 5.2:1 on bone */
+  --color-danger: #b80753; /* 5.6:1 on bone */
+  --color-line: rgb(11 11 16 / 0.14); /* hairlines */
+
+  /* — type — */
+  --font-display: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-telugu: "Noto Sans Telugu Variable", "Noto Sans Telugu", sans-serif;
+
+  /* — motion (shared durations; motion conveys meaning, never decoration) — */
+  --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  -webkit-tap-highlight-color: rgb(242 105 30 / 0.18);
+}
+
+body {
+  @apply bg-bone font-body text-fg antialiased;
+  text-rendering: optimizeLegibility;
+  touch-action: manipulation;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-ember);
+  color: var(--color-bone);
+}
+
+/* ---------- component layer ---------- */
+@layer components {
+  /* Uppercase micro-label — Inter 500, tracking 0.18em, 12px floor (spec §3) */
+  .label {
+    @apply font-body text-xs font-medium uppercase tracking-[0.18em];
+  }
+
+  /* Display headline — Space Grotesk 600–700, tight tracking (spec §3) */
+  .display {
+    @apply font-display font-semibold;
+    letter-spacing: -0.045em;
+    line-height: 0.96;
+    text-wrap: balance;
+  }
+
+  .wordmark {
+    @apply font-display font-bold uppercase;
+    letter-spacing: -0.055em;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Every interactive control: ≥44px hit target on touch, visible focus ring */
+  .btn,
+  .btn-ink,
+  .btn-ember,
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-medium
+      transition-[background-color,border-color,color,transform] duration-200
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink
+      active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-ink {
+    @apply bg-ink text-fg-inverse hover:bg-ink-soft;
+  }
+  /* ember fill pairs with ink text — 6.4:1 (bone text was 2.6:1, failed) */
+  .btn-ember {
+    @apply bg-accent text-accent-fg hover:bg-gold;
+  }
+  .btn-ghost {
+    @apply border border-line bg-transparent text-fg hover:border-ink hover:bg-ink hover:text-fg-inverse;
+  }
+  .btn-sm {
+    @apply min-h-10 px-4 text-[0.8rem];
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-line bg-white/70 px-4 py-2.5 text-sm text-fg
+      transition-[border-color,box-shadow] placeholder:text-fg-faint
+      focus:border-ink focus:shadow-[0_0_0_3px_rgb(11_11_16/0.08)] focus:outline-none;
+  }
+  .input-label {
+    @apply mb-1.5 block font-body text-xs font-medium uppercase tracking-[0.18em] text-fg-muted;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-white/50;
+  }
+
+  /* size/option chips — 44px hit target on touch, 36px visual on pointer devices */
+  .chip,
+  .chip-off,
+  .chip-on {
+    @apply inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full border
+      px-4 text-xs font-medium transition-[background-color,border-color,color] select-none;
+  }
+  .chip-off {
+    @apply border-line bg-transparent text-fg-muted hover:border-ink hover:text-fg;
+  }
+  .chip-on {
+    @apply border-ink bg-ink text-fg-inverse;
+  }
+
+  /* editorial section header — number + hairline rule */
+  .section-head {
+    @apply flex items-baseline gap-4 border-t border-ink/20 pt-5;
+  }
+  .section-num {
+    @apply font-display text-sm font-semibold text-accent-strong;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* skip link — visible on focus only */
+  .skip-link {
+    @apply absolute left-4 top-4 z-[100] -translate-y-24 rounded-full bg-ink px-5 py-2.5 text-sm
+      text-fg-inverse transition-transform focus-visible:translate-y-0;
+  }
+
+  /* safe-area padding for fixed bars (notches / gesture bar) */
+  .safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- scroll reveal (honours prefers-reduced-motion) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s var(--ease-out-quart),
+    transform 0.7s var(--ease-out-quart);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- live-drop pulse dot (disabled under reduced motion) ---------- */
+.drop-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--color-ember);
+  animation: gamana-ping 2.4s var(--ease-out-quart) infinite;
+}
+@keyframes gamana-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* ---------- marquee band (pauses on hover/focus; stops under reduced motion) ---------- */
+@keyframes gamana-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: gamana-marquee 42s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .drop-dot::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* ---------- razorpay iframe on small screens ---------- */
+.razorpay-container {
+  z-index: 90 !important;
+}
