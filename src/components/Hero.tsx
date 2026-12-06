@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SmartImage from "@/components/SmartImage";
 import Link from "next/link";
 import Reveal from "./Reveal";
 import { brand } from "@/lib/brand";
@@ -52,7 +52,7 @@ export default function Hero({ content }: { content?: SiteContent | null }) {
 
         <Reveal delay={120} className="relative">
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
-            <Image
+            <SmartImage
               src={img}
               alt="GAMANA — the Godavari Tee, lavender and sunset ember colourways, shot in a doorway at golden hour"
               fill

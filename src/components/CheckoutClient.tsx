@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import SmartImage from "@/components/SmartImage";
 import Link from "next/link";
 import { useCart } from "@/lib/cart";
 import { edgeUrl, formatINR } from "@/lib/queries";
@@ -225,7 +225,7 @@ export default function CheckoutClient() {
                   className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-bone-deep"
                 >
                   {i.image ? (
-                    <Image src={i.image} alt={i.name} fill sizes="80px" className="object-cover" />
+                    <SmartImage src={i.image} alt={i.name} fill sizes="80px" className="object-cover" />
                   ) : null}
                 </Link>
                 <div className="flex flex-1 flex-col">

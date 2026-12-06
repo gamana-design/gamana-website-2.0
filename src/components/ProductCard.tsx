@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
+import SmartImage from "@/components/SmartImage";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/lib/cart";
@@ -37,7 +37,7 @@ export default function ProductCard({ product }: { product: Product }) {
         aria-label={`View ${product.name}`}
       >
         {product.image_url ? (
-          <Image
+          <SmartImage
             src={product.image_url}
             alt={product.name}
             fill

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SmartImage from "@/components/SmartImage";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import ArtBand from "@/components/ArtBand";
@@ -85,7 +85,7 @@ export default async function HomePage() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
           <Reveal className="order-2 lg:order-1">
             <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
-              <Image
+              <SmartImage
                 src={vision.image_url ?? FALLBACK.vision.image_url!}
                 alt="GAMANA vision"
                 fill
@@ -124,7 +124,7 @@ export default async function HomePage() {
           </Reveal>
           <Reveal delay={120}>
             <div className="relative aspect-square overflow-hidden rounded-3xl border border-ink/10">
-              <Image
+              <SmartImage
                 src={owner.image_url ?? FALLBACK.owner.image_url!}
                 alt="GAMANA identity"
                 fill

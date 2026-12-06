@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Image from "next/image";
+import SmartImage from "@/components/SmartImage";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/lib/cart";
@@ -124,7 +124,7 @@ function ProductDetailInner({
         <div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-bone-deep">
             {images[active] ? (
-              <Image
+              <SmartImage
                 src={images[active]}
                 alt={`${product.name} — view ${active + 1}`}
                 fill
@@ -153,7 +153,7 @@ function ProductDetailInner({
                   }`}
                   aria-label={`View image ${i + 1}`}
                 >
-                  <Image src={src} alt="" fill sizes="120px" className="object-cover" />
+                  <SmartImage src={src} alt="" fill sizes="120px" className="object-cover" />
                 </button>
               ))}
             </div>
