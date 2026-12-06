@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  /* GAMANA tokens — sampled from live brand artwork (Brand Spec v1.0) */
+  --color-bone: #f5edda;
+  --color-bone-deep: #ede2c8;
+  --color-ink: #0b0b10;
+  --color-ink-soft: #43434d;
+  --color-ember: #f2691e;
+  --color-gold: #fdad42;
+  --color-lavender: #d0a3c1;
+  --color-lavender-deep: #936486;
+  --color-violet: #541097;
+  --color-magenta: #f6026a;
+  --color-teal: #02b3b3;
+  --color-neelam: #2f3ae0;
+
+  --font-display: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-telugu: "Noto Sans Telugu Variable", "Noto Sans Telugu", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-bone font-body text-ink antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-ember);
+  color: var(--color-bone);
+}
+
+@layer components {
+  /* Uppercase micro-label — Inter 500, tracking 0.18em (spec §3) */
+  .label {
+    @apply font-body text-[0.72rem] font-medium uppercase tracking-[0.18em];
+  }
+
+  /* Display headline — Space Grotesk 600–700, tight tracking (spec §3) */
+  .display {
+    @apply font-display font-semibold;
+    letter-spacing: -0.045em;
+    line-height: 0.96;
+  }
+
+  .wordmark {
+    @apply font-display font-bold uppercase;
+    letter-spacing: -0.055em;
+  }
+
+  .btn,
+  .btn-ink,
+  .btn-ember,
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink
+      disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-ink {
+    @apply bg-ink text-bone hover:bg-ink-soft;
+  }
+  .btn-ember {
+    @apply bg-ember text-bone hover:bg-gold hover:text-ink;
+  }
+  .btn-ghost {
+    @apply border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-bone;
+  }
+  .btn-sm {
+    @apply px-4 py-2 text-[0.8rem];
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-ink/20 bg-white/60 px-4 py-2.5 text-sm text-ink
+      placeholder:text-ink/35 focus:border-ink focus:outline-none;
+  }
+  .input-label {
+    @apply mb-1.5 block font-body text-[0.72rem] font-medium uppercase tracking-[0.18em] text-ink/60;
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink/10 bg-white/50;
+  }
+
+  .chip,
+  .chip-off,
+  .chip-on {
+    @apply inline-flex min-w-11 cursor-pointer items-center justify-center rounded-full border px-3 py-1.5
+      text-xs font-medium transition select-none;
+  }
+  .chip-off {
+    @apply border-ink/20 text-ink/70 hover:border-ink;
+  }
+  .chip-on {
+    @apply border-ink bg-ink text-bone;
+  }
+}
+
+/* ---------- scroll reveal (honours prefers-reduced-motion) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- marquee band ---------- */
+@keyframes gamana-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: gamana-marquee 30s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* ---------- razorpay iframe fix on small screens ---------- */
+.razorpay-container {
+  z-index: 90 !important;
+}
