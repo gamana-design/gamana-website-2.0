@@ -10,6 +10,14 @@ import type { SiteContent } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 const FALLBACK: Record<string, SiteContent> = {
+  hero: {
+    id: "hero",
+    section: "hero",
+    title: "What grounds you. Moves you.",
+    subtitle: "GAMANA — URBAN × CORE",
+    body: "Rooted in origin, made to move. Casual streetwear and performance apparel in small batches from Hyderabad. Drop 01 — The Godavari Tee — is here.",
+    image_url: "/images/brand/hero-duo-doorway.jpg",
+  },
   vision: {
     id: "vision",
     section: "vision",
