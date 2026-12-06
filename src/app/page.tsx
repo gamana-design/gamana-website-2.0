@@ -7,7 +7,7 @@ import { ProductGrid, TeamStrip } from "@/components/ProductGrid";
 import { getProductsSafe, getSiteContentSafe, getTeamSafe } from "@/lib/queries";
 import type { SiteContent } from "@/lib/types";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 10; // ISR — cached at the edge, fresh within 10s of an admin edit
 
 const FALLBACK: Record<string, SiteContent> = {
   hero: {
@@ -93,12 +93,12 @@ export default async function HomePage() {
       </section>
 
       {/* 02 — Vision */}
-      <section id="story" className="scroll-mt-24 bg-bone-deep/60 py-16 sm:py-24">
+      <section id="story" className="scroll-mt-24 bg-page-deep/60 py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHead num="02" title="Vision" />
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <Reveal className="order-2 lg:order-1">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-bone-deep">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-page-deep">
                 <SmartImage
                   src={vision.image_url ?? FALLBACK.vision.image_url!}
                   alt="GAMANA vision — the lavender Godavari Tee in a weathered doorway"
@@ -145,7 +145,7 @@ export default async function HomePage() {
             </blockquote>
           </Reveal>
           <Reveal delay={120}>
-            <div className="relative aspect-square overflow-hidden rounded-2xl border border-line bg-bone-deep">
+            <div className="relative aspect-square overflow-hidden rounded-2xl border border-line bg-page-deep">
               <SmartImage
                 src={owner.image_url ?? FALLBACK.owner.image_url!}
                 alt="GAMANA identity — runner glyph and tagline"
@@ -159,7 +159,7 @@ export default async function HomePage() {
       </section>
 
       {/* 04 — People */}
-      <section className="bg-bone-deep/60 py-16 sm:py-24">
+      <section className="bg-page-deep/60 py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHead num="04" title="People" />
           <TeamStrip initial={team} />

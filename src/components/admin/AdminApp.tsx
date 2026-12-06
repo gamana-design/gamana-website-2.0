@@ -90,8 +90,8 @@ export default function AdminApp() {
   if (session === "loading") {
     return (
       <div className="mx-auto max-w-md animate-pulse px-4 py-24">
-        <div className="h-8 w-1/2 rounded bg-ink/10" />
-        <div className="mt-6 h-40 rounded-2xl bg-ink/10" />
+        <div className="h-8 w-1/2 rounded bg-fg/10" />
+        <div className="mt-6 h-40 rounded-2xl bg-fg/10" />
       </div>
     );
   }
@@ -188,7 +188,7 @@ export default function AdminApp() {
         </form>
       ) : null}
 
-      <div className="mt-8 flex gap-2 overflow-x-auto border-b border-ink/10 pb-px">
+      <div className="mt-8 flex gap-2 overflow-x-auto border-b border-line pb-px">
         {TABS.map((t) => (
           <button
             key={t.id}

@@ -98,7 +98,7 @@ export default function TeamEditor() {
         <div className="grid gap-3">
           {rows.map((m) => (
             <div key={m.id} className="card flex items-center gap-4 p-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-ink/5">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-fg/5">
                 {m.photo_url ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img src={m.photo_url} alt="" className="h-14 w-14 object-cover" />

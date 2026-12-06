@@ -131,7 +131,7 @@ export default function OrdersBoard() {
                   <p className="font-display font-semibold">{o.order_number}</p>
                   <span
                     className={`label rounded-full px-3 py-1 ${
-                      PAYMENT_BADGE[o.payment_status] ?? "bg-ink/10 text-fg-muted"
+                      PAYMENT_BADGE[o.payment_status] ?? "bg-fg/10 text-fg-muted"
                     }`}
                   >
                     {o.payment_status}

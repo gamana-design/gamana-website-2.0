@@ -61,7 +61,7 @@ export default function Hero({
       {/* Promo content — anchored to the bottom of the frame */}
       <div className="relative mx-auto flex min-h-[88svh] w-full max-w-6xl flex-col justify-end px-4 pb-16 pt-44 sm:px-6 sm:pb-20">
         <Reveal>
-          <p className="label inline-flex items-center gap-2.5 rounded-full border border-bone/25 bg-ink/45 px-4 py-2.5 text-fg-inverse backdrop-blur-sm">
+          <p className="label inline-flex items-center gap-2.5 rounded-full border border-bone/25 bg-ink/45 px-4 py-2.5 text-bone backdrop-blur-sm">
             <span className="drop-dot relative flex h-2 w-2" aria-hidden="true">
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
@@ -70,14 +70,14 @@ export default function Hero({
         </Reveal>
 
         <Reveal delay={80}>
-          <h1 className="display mt-6 max-w-4xl text-[3.4rem] text-fg-inverse sm:text-7xl lg:text-[6.2rem]">
+          <h1 className="display mt-6 max-w-4xl text-[3.4rem] text-bone sm:text-7xl lg:text-[6.2rem]">
             {withMark}
             <span className="text-accent">.</span>
           </h1>
         </Reveal>
 
         <Reveal delay={160}>
-          <p className="mt-5 max-w-lg text-base leading-relaxed text-fg-inverse/85 sm:text-lg">
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-bone/85 sm:text-lg">
             {c.body}
           </p>
         </Reveal>
@@ -89,12 +89,12 @@ export default function Hero({
             </Link>
             <Link
               href="/#story"
-              className="btn border border-bone/40 text-fg-inverse hover:bg-bone hover:text-fg"
+              className="btn border border-bone/40 text-bone hover:bg-bone hover:text-ink"
             >
               Our story
             </Link>
             {priceFrom != null && priceFrom > 0 ? (
-              <span className="num inline-flex min-h-11 items-center rounded-full bg-bone px-4 text-sm font-semibold text-fg">
+              <span className="num inline-flex min-h-11 items-center rounded-full bg-bone px-4 text-sm font-semibold text-ink">
                 From {formatINR(priceFrom)} · Free shipping
               </span>
             ) : null}
@@ -102,7 +102,7 @@ export default function Hero({
         </Reveal>
 
         <Reveal delay={320}>
-          <p className="mt-10 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm text-fg-inverse-muted">
+          <p className="mt-10 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm text-bone/60">
             <span className="font-telugu tracking-[0.35em]" translate="no">
               {brand.telugu}
             </span>

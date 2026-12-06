@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/lib/cart";
 import { formatINR, getProduct, priceOf } from "@/lib/queries";
+import { FALLBACK_PRODUCTS } from "@/lib/fallback-data";
 import type { Product } from "@/lib/types";
 
 export default function ProductDetail({
@@ -29,7 +30,12 @@ export default function ProductDetail({
         if (p) setProduct(p);
         else setMissing(true);
       })
-      .catch(() => alive && setMissing(true));
+      .catch(() => {
+        if (!alive) return;
+        const fb = FALLBACK_PRODUCTS.find((p) => p.slug === slug);
+        if (fb) setProduct(fb);
+        else setMissing(true);
+      });
     return () => {
       alive = false;
     };
@@ -51,11 +57,11 @@ export default function ProductDetail({
     return (
       <div className="mx-auto max-w-6xl animate-pulse px-4 py-16 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-2">
-          <div className="aspect-[4/5] rounded-2xl bg-ink/10" />
+          <div className="aspect-[4/5] rounded-2xl bg-fg/10" />
           <div className="space-y-4">
-            <div className="h-8 w-2/3 rounded bg-ink/10" />
-            <div className="h-5 w-1/3 rounded bg-ink/10" />
-            <div className="h-28 rounded bg-ink/10" />
+            <div className="h-8 w-2/3 rounded bg-fg/10" />
+            <div className="h-5 w-1/3 rounded bg-fg/10" />
+            <div className="h-28 rounded bg-fg/10" />
           </div>
         </div>
       </div>
@@ -124,7 +130,7 @@ function ProductDetailInner({
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
         {/* Gallery */}
         <div>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-bone-deep">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-page-deep">
             {images[active] ? (
               <SmartImage
                 src={images[active]}
@@ -139,7 +145,7 @@ function ProductDetailInner({
             )}
             {soldOut ? (
               <div className="absolute inset-0 flex items-center justify-center bg-ink/60">
-                <span className="label rounded-full bg-bone px-4 py-2 text-fg">Sold out</span>
+                <span className="label rounded-full bg-bone px-4 py-2 text-ink">Sold out</span>
               </div>
             ) : null}
           </div>
@@ -283,7 +289,7 @@ function ProductDetailInner({
       </div>
 
       {/* sticky mobile buy bar — primary actions always reachable one-thumb */}
-      <div className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bone/95 backdrop-blur-md sm:hidden">
+      <div className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-page/95 backdrop-blur-md sm:hidden">
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 pt-3">
           {soldOut ? (
             <p className="font-display flex-1 text-sm font-semibold text-danger">

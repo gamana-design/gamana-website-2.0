@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import ProductDetail from "@/components/ProductDetail";
 import { getProductSafe } from "@/lib/queries";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 10; // ISR — cached at the edge, fresh within 10s of an admin edit
 
 type Props = { params: Promise<{ slug: string }> };
 
