@@ -175,7 +175,7 @@ export default function CheckoutClient() {
       orderStatus?.payment_status === "paid" || (paidDone && !!statusMsg?.includes("confirmed"));
     return (
       <div className="mx-auto max-w-2xl px-4 py-20 text-center sm:px-6">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-ink text-fg-inverse">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-strong text-fg-inverse">
           <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
             <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -230,12 +230,12 @@ export default function CheckoutClient() {
       <div className="mt-10 grid gap-12 lg:grid-cols-[1.2fr_1fr]">
         {/* left — bag + details */}
         <div className="space-y-10">
-          <ul className="divide-y divide-line rounded-2xl border border-line bg-white/40">
+          <ul className="divide-y divide-line rounded-2xl border border-line bg-surface">
             {items.map((i) => (
               <li key={`${i.slug}-${i.size ?? "os"}`} className="flex gap-4 p-4">
                 <Link
                   href={`/product/${i.slug}`}
-                  className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-bone-deep"
+                  className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-page-deep"
                 >
                   {i.image ? (
                     <SmartImage src={i.image} alt={i.name} fill sizes="80px" className="object-cover" />

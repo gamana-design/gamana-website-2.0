@@ -25,9 +25,9 @@ export function ProductGrid({ initial }: { initial: Product[] | null }) {
       <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
         {[0, 1, 2].map((i) => (
           <div key={i} className="animate-pulse">
-            <div className="aspect-[4/5] rounded-2xl bg-ink/10" />
-            <div className="mt-4 h-4 w-2/3 rounded bg-ink/10" />
-            <div className="mt-2 h-4 w-1/3 rounded bg-ink/10" />
+            <div className="aspect-[4/5] rounded-2xl bg-fg/10" />
+            <div className="mt-4 h-4 w-2/3 rounded bg-fg/10" />
+            <div className="mt-2 h-4 w-1/3 rounded bg-fg/10" />
           </div>
         ))}
       </div>
@@ -72,8 +72,8 @@ export function TeamStrip({ initial }: { initial: TeamMember[] | null }) {
       <div className="grid gap-6 sm:grid-cols-3" aria-hidden="true">
         {[0, 1, 2].map((i) => (
           <div key={i} className="card animate-pulse p-6">
-            <div className="h-16 w-16 rounded-full bg-ink/10" />
-            <div className="mt-4 h-4 w-1/2 rounded bg-ink/10" />
+            <div className="h-16 w-16 rounded-full bg-fg/10" />
+            <div className="mt-4 h-4 w-1/2 rounded bg-fg/10" />
           </div>
         ))}
       </div>
@@ -87,7 +87,7 @@ export function TeamStrip({ initial }: { initial: TeamMember[] | null }) {
       {team.map((m, i) => (
         <Reveal key={m.id} delay={(i % 3) * 90}>
           <div className="card flex h-full flex-col p-6">
-            <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-ink/5">
+            <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-fg/5">
               {m.photo_url ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img

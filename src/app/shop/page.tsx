@@ -4,7 +4,7 @@ import Reveal from "@/components/Reveal";
 import Marquee from "@/components/Marquee";
 import { getProductsSafe } from "@/lib/queries";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 10; // ISR — cached at the edge, fresh within 10s of an admin edit
 
 export const metadata: Metadata = {
   title: "Shop",
@@ -20,7 +20,7 @@ export default async function ShopPage() {
       <section className="mx-auto max-w-6xl px-4 pb-10 pt-14 sm:px-6 sm:pt-20">
         <Reveal>
           <p className="label mb-6 flex items-center gap-3 text-fg-muted">
-            <span className="inline-block h-px w-10 bg-ink/30" aria-hidden="true" />
+            <span className="inline-block h-px w-10 bg-fg/30" aria-hidden="true" />
             URBAN × CORE
           </p>
           <h1 className="display text-5xl sm:text-7xl">Shop</h1>

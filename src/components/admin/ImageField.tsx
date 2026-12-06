@@ -49,7 +49,7 @@ export default function ImageField({
     <div>
       <label className="input-label">{label}</label>
       <div className="flex gap-3">
-        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-ink/15 bg-bone-deep">
+        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-ink/15 bg-page-deep">
           {value ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img src={value} alt="" className="h-20 w-20 object-cover" />

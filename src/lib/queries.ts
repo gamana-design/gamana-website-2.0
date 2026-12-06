@@ -4,6 +4,11 @@
  * (client fetch fallback — the sandbox preview cannot reach Supabase from the server).
  */
 import type { Product, SiteContent, TeamMember } from "./types";
+import {
+  FALLBACK_PRODUCTS,
+  FALLBACK_SITE_CONTENT,
+  FALLBACK_TEAM,
+} from "./fallback-data";
 
 export const SUPABASE_URL =
   process.env.NEXT_PUBLIC_SUPABASE_URL ?? "https://davgdipioxtgaasoehpb.supabase.co";
@@ -22,7 +27,8 @@ async function sbRest<T>(path: string): Promise<T> {
       Authorization: `Bearer ${SUPABASE_ANON}`,
       Accept: "application/json",
     },
-    cache: "no-store",
+    // ISR: cached at the edge, revalidated at most 10s after an admin edit.
+    next: { revalidate: 10 },
     signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) throw new Error(`Supabase REST ${res.status} on ${path}`);
@@ -50,11 +56,11 @@ export async function getTeam(): Promise<TeamMember[]> {
 
 /* ---------- safe wrappers for server components (fall back to client fetch) ---------- */
 
-export async function getProductsSafe(): Promise<Product[] | null> {
+export async function getProductsSafe(): Promise<Product[]> {
   try {
     return await getProducts();
   } catch {
-    return null;
+    return FALLBACK_PRODUCTS; // offline/degraded → build-time snapshot
   }
 }
 
@@ -62,23 +68,24 @@ export async function getProductSafe(slug: string): Promise<Product | null | und
   try {
     return await getProduct(slug);
   } catch {
-    return undefined; // undefined = fetch failed → let the client retry
+    // undefined = unknown whether the product exists → let the client retry
+    return FALLBACK_PRODUCTS.find((p) => p.slug === slug) ?? undefined;
   }
 }
 
-export async function getSiteContentSafe(): Promise<SiteContent[] | null> {
+export async function getSiteContentSafe(): Promise<SiteContent[]> {
   try {
     return await getSiteContent();
   } catch {
-    return null;
+    return FALLBACK_SITE_CONTENT;
   }
 }
 
-export async function getTeamSafe(): Promise<TeamMember[] | null> {
+export async function getTeamSafe(): Promise<TeamMember[]> {
   try {
     return await getTeam();
   } catch {
-    return null;
+    return FALLBACK_TEAM;
   }
 }
 

@@ -33,7 +33,7 @@ export default function ProductCard({ product }: { product: Product }) {
     <article className="group flex h-full flex-col">
       <Link
         href={`/product/${product.slug}`}
-        className="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-bone-deep"
+        className="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-page-deep"
         aria-label={`View ${product.name}`}
       >
         {product.image_url ? (
@@ -49,7 +49,7 @@ export default function ProductCard({ product }: { product: Product }) {
         )}
         {soldOut ? (
           <div className="absolute inset-0 flex items-center justify-center bg-ink/60">
-            <span className="label rounded-full bg-bone px-4 py-2 text-fg">Sold out</span>
+            <span className="label rounded-full bg-bone px-4 py-2 text-ink">Sold out</span>
           </div>
         ) : product.quantity <= 3 ? (
           <span className="label absolute left-3 top-3 rounded-full bg-accent px-3 py-1.5 text-accent-fg">

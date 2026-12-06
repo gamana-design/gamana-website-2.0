@@ -157,7 +157,7 @@ export default function ProductEditor() {
         <div className="grid gap-3">
           {rows.map((p) => (
             <div key={p.id} className="card flex items-center gap-4 p-4">
-              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-bone-deep">
+              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-page-deep">
                 {p.image_url ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img src={p.image_url} alt="" className="h-16 w-16 object-cover" />
@@ -173,7 +173,7 @@ export default function ProductEditor() {
               </div>
               <span
                 className={`label shrink-0 rounded-full px-3 py-1 ${
-                  p.is_active ? "bg-success/15 text-success" : "bg-ink/10 text-fg-muted"
+                  p.is_active ? "bg-success/15 text-success" : "bg-fg/10 text-fg-muted"
                 }`}
               >
                 {p.is_active ? "live" : "hidden"}
@@ -268,7 +268,7 @@ export default function ProductEditor() {
               <label className="flex items-center gap-2 text-sm">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 accent-[#0B0B10]"
+                  className="h-4 w-4 accent-fg"
                   checked={draft.is_active}
                   onChange={(e) => setDraft({ ...draft, is_active: e.target.checked })}
                 />
@@ -301,7 +301,7 @@ export default function ProductEditor() {
                     <img src={g} alt="" className="h-16 w-16 rounded-xl object-cover" />
                     <button
                       type="button"
-                      className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-ink text-xs text-bone"
+                      className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-strong text-xs text-fg-inverse"
                       onClick={() =>
                         setDraft({ ...draft, gallery: draft.gallery.filter((_, j) => j !== i) })
                       }

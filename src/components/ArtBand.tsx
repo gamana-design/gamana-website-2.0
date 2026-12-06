@@ -7,7 +7,7 @@ import Reveal from "./Reveal";
  */
 export default function ArtBand() {
   return (
-    <section className="bg-ink py-16 text-fg-inverse sm:py-24">
+    <section className="bg-strong py-16 text-fg-inverse sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <p className="label mb-10 text-center text-fg-inverse-muted">

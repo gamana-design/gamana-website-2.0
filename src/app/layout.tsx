@@ -6,6 +6,7 @@ import "./globals.css";
 import { CartProvider } from "@/lib/cart";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { getSiteContentSafe } from "@/lib/queries";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://gamana-wear.vercel.app"),
@@ -25,15 +26,30 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F5EDDA",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#151420" },
+    { media: "(prefers-color-scheme: light)", color: "#F3F4F1" },
+  ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+/**
+ * Sets the colour theme before first paint (no flash): persisted choice,
+ * else the OS preference. Themes: porcelain (light) / paper (light) / dusk (dark).
+ */
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("gamana.theme.v1");if(t!=="paper"&&t!=="porcelain"&&t!=="dusk"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dusk":"porcelain"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // One cached read (revalidate 10s) feeds the footer everywhere — no client fetch.
+  const contentRows = await getSiteContentSafe();
+  const footer = contentRows.find((r) => r.section === "footer") ?? null;
+
   return (
-    <html lang="en">
+    <html lang="en" data-theme="porcelain" suppressHydrationWarning>
       <body>
-        {/* preconnect for owner-uploaded assets on Supabase Storage */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {/* preconnects: owner-uploaded assets + Razorpay checkout */}
         <link rel="preconnect" href="https://davgdipioxtgaasoehpb.supabase.co" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://checkout.razorpay.com" />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
@@ -42,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main" className="min-h-[70vh]">
             {children}
           </main>
-          <Footer />
+          <Footer content={footer} />
         </CartProvider>
       </body>
     </html>

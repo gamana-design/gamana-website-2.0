@@ -60,7 +60,7 @@ export default function TrackClient() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-24">
       <p className="label mb-6 flex items-center gap-3 text-fg-muted">
-        <span className="inline-block h-px w-10 bg-ink/30" aria-hidden="true" />
+        <span className="inline-block h-px w-10 bg-fg/30" aria-hidden="true" />
         Order tracking
       </p>
       <h1 className="display text-4xl sm:text-5xl">Where&apos;s my GAMANA?</h1>
@@ -127,13 +127,13 @@ export default function TrackClient() {
                     <span
                       aria-hidden="true"
                       className={`absolute left-[11px] top-6 h-full w-0.5 ${
-                        idx < current ? "bg-ink" : "bg-ink/15"
+                        idx < current ? "bg-strong" : "bg-fg/15"
                       }`}
                     />
                   ) : null}
                   <span
                     className={`relative z-10 mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 ${
-                      reached ? "border-ink bg-ink text-fg-inverse" : "border-ink/25 bg-bone text-transparent"
+                      reached ? "border-strong bg-strong text-fg-inverse" : "border-line bg-page text-transparent"
                     }`}
                   >
                     <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">

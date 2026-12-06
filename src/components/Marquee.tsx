@@ -12,7 +12,7 @@ const PHRASES = [
 export default function Marquee() {
   const doubled = [...PHRASES, ...PHRASES];
   return (
-    <div className="marquee overflow-hidden bg-ink py-3.5" aria-hidden="true">
+    <div className="marquee overflow-hidden bg-strong py-3.5" aria-hidden="true">
       <div className="marquee-track flex w-max items-center">
         {[0, 1].map((half) => (
           <div key={half} className="flex items-center">

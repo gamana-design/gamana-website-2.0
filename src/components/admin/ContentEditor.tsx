@@ -40,7 +40,7 @@ function Editor({ row, onSaved }: { row: SiteContent; onSaved: () => void }) {
   return (
     <div className="card p-6">
       <div className="mb-4 flex items-center justify-between">
-        <p className="label rounded-full bg-ink/5 px-3 py-1 text-fg">{row.section}</p>
+        <p className="label rounded-full bg-fg/5 px-3 py-1 text-fg">{row.section}</p>
         {msg ? <p className={`text-sm ${msg.startsWith("Error") ? "text-danger" : "text-success"}`}>{msg}</p> : null}
       </div>
       <div className="grid gap-4">
