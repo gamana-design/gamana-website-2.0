@@ -36,6 +36,17 @@ const FALLBACK: Record<string, SiteContent> = {
   },
 };
 
+function SectionHead({ num, title }: { num: string; title: string }) {
+  return (
+    <Reveal>
+      <div className="section-head mb-10">
+        <span className="section-num">{num}</span>
+        <h2 className="display text-4xl sm:text-5xl">{title}</h2>
+      </div>
+    </Reveal>
+  );
+}
+
 export default async function HomePage() {
   const [contentRows, products, team] = await Promise.all([
     getSiteContentSafe(),
@@ -45,7 +56,7 @@ export default async function HomePage() {
 
   const bySection = (s: string): SiteContent => {
     const row = contentRows?.find((r) => r.section === s);
-    if (!row) return FALLBACK[s] ?? FALLBACK.vision;
+    if (!row) return FALLBACK[s] ?? FALLBACK.hero;
     return {
       ...row,
       title: row.title ?? FALLBACK[s]?.title ?? null,
@@ -63,70 +74,75 @@ export default async function HomePage() {
       <Hero content={bySection("hero")} />
       <Marquee />
 
-      {/* The drop */}
-      <section id="drop" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-20">
+      {/* 01 — The Drop */}
+      <section id="drop" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20">
+        <SectionHead num="01" title="The Drop" />
         <Reveal>
-          <div className="mb-10 flex items-end justify-between gap-4">
-            <div>
-              <p className="label mb-2 text-ember">Drop 01</p>
-              <h2 className="display text-4xl sm:text-5xl">The Godavari Tee</h2>
-            </div>
-            <p className="hidden max-w-xs text-sm text-ink/60 sm:block">
-              One graphic, three colourways. Front carries the river at dusk; back carries the ghat
-              silhouette in full.
-            </p>
-          </div>
+          <p className="-mt-6 mb-10 max-w-md text-sm leading-relaxed text-fg-muted">
+            One graphic, three colourways. The front carries the river at dusk; the back carries the
+            ghat silhouette in full.
+          </p>
         </Reveal>
         <ProductGrid initial={products} />
       </section>
 
-      {/* Brand glimpse — vision */}
-      <section id="story" className="scroll-mt-20 bg-bone-deep/60 py-16 sm:py-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
-          <Reveal className="order-2 lg:order-1">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
-              <SmartImage
-                src={vision.image_url ?? FALLBACK.vision.image_url!}
-                alt="GAMANA vision"
-                fill
-                sizes="(max-width: 1024px) 100vw, 540px"
-                className="object-cover"
-              />
-            </div>
-          </Reveal>
-          <Reveal className="order-1 lg:order-2" delay={100}>
-            {vision.subtitle ? <p className="label mb-3 text-ember">{vision.subtitle}</p> : null}
-            <h2 className="display text-4xl sm:text-5xl">{vision.title}</h2>
-            <p className="mt-6 max-w-lg leading-relaxed text-ink/70">{vision.body}</p>
-            <div className="mt-8 grid grid-cols-3 gap-4 border-t border-ink/10 pt-6">
-              {[
-                ["URBAN", "Everyday street"],
-                ["CORE", "The session"],
-                ["2 lines", "1 mindset"],
-              ].map(([big, small]) => (
-                <div key={big}>
-                  <p className="font-display text-xl font-semibold sm:text-2xl">{big}</p>
-                  <p className="label mt-1 text-ink/50">{small}</p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
+      {/* 02 — Vision */}
+      <section id="story" className="scroll-mt-24 bg-bone-deep/60 py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHead num="02" title="Vision" />
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <Reveal className="order-2 lg:order-1">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-bone-deep">
+                <SmartImage
+                  src={vision.image_url ?? FALLBACK.vision.image_url!}
+                  alt="GAMANA vision — the lavender Godavari Tee in a weathered doorway"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 540px"
+                  className="object-cover"
+                />
+              </div>
+            </Reveal>
+            <Reveal className="order-1 lg:order-2" delay={100}>
+              {vision.subtitle ? (
+                <p className="label mb-4 text-accent-strong">{vision.subtitle}</p>
+              ) : null}
+              <h3 className="display text-3xl sm:text-4xl">{vision.title}</h3>
+              <p className="mt-6 max-w-lg leading-relaxed text-fg-muted">{vision.body}</p>
+              <div className="mt-9 grid grid-cols-3 gap-4 border-t border-line pt-6">
+                {[
+                  ["URBAN", "Everyday street"],
+                  ["CORE", "The session"],
+                  ["2 lines", "1 mindset"],
+                ].map(([big, small]) => (
+                  <div key={big}>
+                    <p className="font-display text-xl font-semibold sm:text-2xl">{big}</p>
+                    <p className="label mt-1.5 text-fg-faint">{small}</p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* Brand glimpse — founder */}
+      {/* 03 — Founder */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <SectionHead num="03" title="Founder" />
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
-            {owner.subtitle ? <p className="label mb-3 text-ember">{owner.subtitle}</p> : null}
-            <h2 className="display text-4xl sm:text-5xl">{owner.title}</h2>
-            <p className="mt-6 max-w-lg leading-relaxed text-ink/70">{owner.body}</p>
+            {owner.subtitle ? (
+              <p className="label mb-4 text-accent-strong">{owner.subtitle}</p>
+            ) : null}
+            <h3 className="display text-3xl sm:text-4xl">{owner.title}</h3>
+            <blockquote className="mt-7 border-l-2 border-accent pl-6">
+              <p className="max-w-lg leading-relaxed text-fg-muted">{owner.body}</p>
+            </blockquote>
           </Reveal>
           <Reveal delay={120}>
-            <div className="relative aspect-square overflow-hidden rounded-3xl border border-ink/10">
+            <div className="relative aspect-square overflow-hidden rounded-2xl border border-line bg-bone-deep">
               <SmartImage
                 src={owner.image_url ?? FALLBACK.owner.image_url!}
-                alt="GAMANA identity"
+                alt="GAMANA identity — runner glyph and tagline"
                 fill
                 sizes="(max-width: 1024px) 100vw, 540px"
                 className="object-cover"
@@ -136,13 +152,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Brand glimpse — team */}
+      {/* 04 — People */}
       <section className="bg-bone-deep/60 py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <Reveal>
-            <p className="label mb-2 text-ember">The people</p>
-            <h2 className="display mb-10 text-4xl sm:text-5xl">Who moves with us</h2>
-          </Reveal>
+          <SectionHead num="04" title="People" />
           <TeamStrip initial={team} />
         </div>
       </section>

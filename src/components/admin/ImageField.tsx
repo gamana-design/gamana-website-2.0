@@ -54,7 +54,7 @@ export default function ImageField({
             /* eslint-disable-next-line @next/next/no-img-element */
             <img src={value} alt="" className="h-20 w-20 object-cover" />
           ) : (
-            <div className="flex h-full items-center justify-center text-[0.6rem] text-ink/40">
+            <div className="flex h-full items-center justify-center text-[0.6rem] text-fg-faint">
               no image
             </div>
           )}
@@ -78,15 +78,15 @@ export default function ImageField({
             {value ? (
               <button
                 type="button"
-                className="text-xs text-ink/50 underline underline-offset-2 hover:text-magenta"
+                className="text-xs text-fg-muted underline underline-offset-2 hover:text-danger"
                 onClick={() => onChange(null)}
               >
                 Clear
               </button>
             ) : null}
           </div>
-          {hint ? <p className="text-xs text-ink/45">{hint}</p> : null}
-          {error ? <p className="text-xs text-magenta">{error}</p> : null}
+          {hint ? <p className="text-xs text-fg-faint">{hint}</p> : null}
+          {error ? <p className="text-xs text-danger">{error}</p> : null}
         </div>
       </div>
       <input

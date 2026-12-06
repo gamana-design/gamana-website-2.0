@@ -40,8 +40,8 @@ function Editor({ row, onSaved }: { row: SiteContent; onSaved: () => void }) {
   return (
     <div className="card p-6">
       <div className="mb-4 flex items-center justify-between">
-        <p className="label rounded-full bg-ink/5 px-3 py-1 text-ink/70">{row.section}</p>
-        {msg ? <p className={`text-sm ${msg.startsWith("Error") ? "text-magenta" : "text-teal"}`}>{msg}</p> : null}
+        <p className="label rounded-full bg-ink/5 px-3 py-1 text-fg">{row.section}</p>
+        {msg ? <p className={`text-sm ${msg.startsWith("Error") ? "text-danger" : "text-success"}`}>{msg}</p> : null}
       </div>
       <div className="grid gap-4">
         <div>
@@ -75,7 +75,7 @@ function Editor({ row, onSaved }: { row: SiteContent; onSaved: () => void }) {
           onChange={(v) => setDraft({ ...draft, image_url: v })}
         />
         {SECTION_HINTS[row.section] ? (
-          <p className="text-xs text-ink/45">{SECTION_HINTS[row.section]}</p>
+          <p className="text-xs text-fg-faint">{SECTION_HINTS[row.section]}</p>
         ) : null}
         <div className="flex justify-end">
           <button type="button" className="btn-ink btn-sm" onClick={save} disabled={saving}>
@@ -106,7 +106,7 @@ export default function ContentEditor() {
   }, []);
 
   if (error) {
-    return <p className="rounded-xl bg-magenta/10 px-4 py-3 text-sm text-magenta">{error}</p>;
+    return <p className="rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">{error}</p>;
   }
   if (rows === null) {
     return <div className="card h-40 animate-pulse" />;
@@ -114,7 +114,7 @@ export default function ContentEditor() {
 
   return (
     <div className="grid gap-5">
-      <p className="text-sm text-ink/60">
+      <p className="text-sm text-fg-muted">
         Every section of the public site reads from these rows. Save and it is live immediately —
         no deploy, no code.
       </p>

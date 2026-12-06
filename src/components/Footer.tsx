@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { getSiteContent } from "@/lib/queries";
 import type { SiteContent } from "@/lib/types";
 import { brand } from "@/lib/brand";
@@ -69,72 +68,82 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-ink/10 bg-bone">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+    <footer className="border-t border-line bg-bone">
+      <div className="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <Image
-              src="/images/brand/logo-wordmark.png"
-              alt="GAMANA wordmark"
-              width={300}
-              height={114}
-              className="mb-4 h-auto w-56"
-            />
-            <p className="font-telugu text-sm tracking-[0.35em] text-ink/60">గమన</p>
-            <p className="mt-2 max-w-xs text-sm text-ink/70">{content.subtitle ?? brand.tagline}</p>
+            <p className="wordmark text-2xl leading-none">gamana</p>
+            <p className="font-telugu mt-2 text-sm tracking-[0.35em] text-fg-muted" translate="no">
+              గమన
+            </p>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-fg-muted">
+              {content.subtitle ?? brand.tagline}
+            </p>
           </div>
 
-          <div className="grid gap-10 sm:grid-cols-2">
-            <div>
-              <p className="label mb-3 text-ink/50">Explore</p>
-              <ul className="space-y-2 text-sm">
-                <li>
-                  <Link href="/shop" className="text-ink/80 hover:text-ink">
-                    Shop
+          <nav aria-label="Footer">
+            <p className="label mb-3 text-fg-faint">Explore</p>
+            <ul className="space-y-1 text-sm">
+              {[
+                { href: "/shop", label: "Shop" },
+                { href: "/#story", label: "Our story" },
+                { href: "/track", label: "Track an order" },
+                { href: "/checkout", label: "Your bag" },
+              ].map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="inline-flex min-h-9 items-center text-fg-muted transition-colors hover:text-fg"
+                  >
+                    {l.label}
                   </Link>
                 </li>
-                <li>
-                  <Link href="/#story" className="text-ink/80 hover:text-ink">
-                    Our story
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/track" className="text-ink/80 hover:text-ink">
-                    Track an order
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <p className="label mb-3 text-ink/50">Follow</p>
-              <ul className="space-y-2 text-sm">
-                {socials.length > 0 ? (
-                  socials.map((s) => (
-                    <li key={s.url}>
-                      <a
-                        href={s.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-ink/80 hover:text-ink"
-                      >
-                        {s.label} ↗
-                      </a>
-                    </li>
-                  ))
-                ) : (
-                  <li className="text-ink/50">{content.body}</li>
-                )}
-              </ul>
-            </div>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <p className="label mb-3 text-fg-faint">Follow</p>
+            <ul className="space-y-1 text-sm">
+              {socials.length > 0 ? (
+                socials.map((s) => (
+                  <li key={s.url}>
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-9 items-center gap-1 text-fg-muted transition-colors hover:text-fg"
+                    >
+                      {s.label}
+                      <span aria-hidden="true" className="text-accent-strong">
+                        ↗
+                      </span>
+                    </a>
+                  </li>
+                ))
+              ) : (
+                <li className="text-fg-faint">{content.body}</li>
+              )}
+            </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-ink/10 pt-6 text-xs text-ink/50 sm:flex-row sm:items-center sm:justify-between">
+        {/* oversized lockup — brand spec §4 */}
+        <p
+          aria-hidden="true"
+          className="wordmark mt-14 -mb-[0.16em] select-none text-center text-[19vw] leading-[0.8] text-ink/[0.07] sm:text-[15vw] lg:text-[11.5rem]"
+        >
+          gamana
+        </p>
+      </div>
+
+      <div className="border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-fg-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
             © {year} GAMANA · Hyderabad, India ·{" "}
-            <span className="text-ink/70">{brand.campaignLine}</span>
+            <span className="text-fg">{brand.campaignLine}</span>
           </p>
-          <Link href="/admin" className="hover:text-ink">
+          <Link href="/admin" className="underline-offset-2 hover:underline">
             Owner login
           </Link>
         </div>

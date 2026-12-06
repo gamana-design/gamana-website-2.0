@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import SmartImage from "@/components/SmartImage";
 import Link from "next/link";
 import { useCart } from "@/lib/cart";
@@ -41,21 +41,31 @@ export default function CheckoutClient() {
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
   const [orderStatus, setOrderStatus] = useState<OrderStatusResponse | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const formRef = useRef<HTMLDivElement>(null);
 
   const set = (k: keyof Customer) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setCustomer((c) => ({ ...c, [k]: e.target.value }));
 
   function validate(): boolean {
     const e: Partial<Customer> = {};
-    if (!customer.name.trim()) e.name = "Required";
-    if (!/^[+\d][\d\s-]{8,15}$/.test(customer.phone.trim())) e.phone = "Enter a valid phone number";
+    if (!customer.name.trim()) e.name = "Enter your full name";
+    if (!/^[+\d][\d\s-]{8,15}$/.test(customer.phone.trim()))
+      e.phone = "Enter a valid phone number";
     if (!/^\S+@\S+\.\S+$/.test(customer.email.trim())) e.email = "Enter a valid email";
-    if (!customer.address.trim()) e.address = "Required";
-    if (!customer.city.trim()) e.city = "Required";
-    if (!customer.state.trim()) e.state = "Required";
-    if (!/^\d{5,6}$/.test(customer.zip.trim())) e.zip = "5–6 digit PIN";
+    if (!customer.address.trim()) e.address = "Enter your street address";
+    if (!customer.city.trim()) e.city = "Enter your city";
+    if (!customer.state.trim()) e.state = "Enter your state";
+    if (!/^\d{5,6}$/.test(customer.zip.trim())) e.zip = "Enter a 5–6 digit PIN";
     setErrors(e);
-    return Object.keys(e).length === 0;
+    if (Object.keys(e).length > 0) {
+      // focus the first field with an error (WIG: focus first error on submit)
+      const first = Object.keys(e)[0];
+      formRef.current
+        ?.querySelector<HTMLInputElement>(`#co-${first}`)
+        ?.focus();
+      return false;
+    }
+    return true;
   }
 
   async function pollStatus(order: string, paymentId: string | null = null): Promise<void> {
@@ -161,24 +171,27 @@ export default function CheckoutClient() {
 
   /* ---------- success screen ---------- */
   if (phase === "done") {
-    const confirmed = orderStatus?.payment_status === "paid" || (paidDone && statusMsg?.includes("confirmed"));
+    const confirmed =
+      orderStatus?.payment_status === "paid" || (paidDone && !!statusMsg?.includes("confirmed"));
     return (
       <div className="mx-auto max-w-2xl px-4 py-20 text-center sm:px-6">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-ink text-bone">
-          <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2.5">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-ink text-fg-inverse">
+          <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
             <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
-        <h1 className="display mt-6 text-4xl">
-          {confirmed ? "Order placed" : "Almost there"}
-        </h1>
+        <h1 className="display mt-6 text-4xl">{confirmed ? "Order placed" : "Almost there"}</h1>
         {orderNumber ? (
-          <p className="mt-4 text-lg">
+          <p className="num mt-4 text-lg">
             Order <span className="font-display font-semibold">{orderNumber}</span>
           </p>
         ) : null}
-        {statusMsg ? <p className="mt-3 text-ink/70">{statusMsg}</p> : null}
-        <p className="mx-auto mt-6 max-w-md text-sm text-ink/60">
+        {statusMsg ? (
+          <p className="mt-3 text-fg-muted" role="status">
+            {statusMsg}
+          </p>
+        ) : null}
+        <p className="mx-auto mt-6 max-w-md text-sm text-fg-muted">
           The studio has been notified. We&apos;ll reach out on WhatsApp or email when your piece
           ships. Keep your order number handy — you can check status anytime.
         </p>
@@ -201,7 +214,7 @@ export default function CheckoutClient() {
     return (
       <div className="mx-auto max-w-2xl px-4 py-24 text-center sm:px-6">
         <h1 className="display text-4xl">Your bag is empty</h1>
-        <p className="mt-3 text-ink/70">The Godavari Tee is waiting.</p>
+        <p className="mt-3 text-fg-muted">The Godavari Tee is waiting.</p>
         <Link href="/shop" className="btn-ink mt-8">
           Shop the drop
         </Link>
@@ -217,7 +230,7 @@ export default function CheckoutClient() {
       <div className="mt-10 grid gap-12 lg:grid-cols-[1.2fr_1fr]">
         {/* left — bag + details */}
         <div className="space-y-10">
-          <ul className="divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-white/40">
+          <ul className="divide-y divide-line rounded-2xl border border-line bg-white/40">
             {items.map((i) => (
               <li key={`${i.slug}-${i.size ?? "os"}`} className="flex gap-4 p-4">
                 <Link
@@ -228,39 +241,46 @@ export default function CheckoutClient() {
                     <SmartImage src={i.image} alt={i.name} fill sizes="80px" className="object-cover" />
                   ) : null}
                 </Link>
-                <div className="flex flex-1 flex-col">
+                <div className="flex min-w-0 flex-1 flex-col">
                   <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <Link href={`/product/${i.slug}`} className="font-display font-semibold hover:underline">
+                    <div className="min-w-0">
+                      <Link
+                        href={`/product/${i.slug}`}
+                        className="font-display font-semibold hover:underline"
+                      >
                         {i.name}
                       </Link>
-                      {i.size ? <p className="mt-0.5 text-sm text-ink/60">Size {i.size}</p> : null}
+                      {i.size ? <p className="mt-0.5 text-sm text-fg-muted">Size {i.size}</p> : null}
                     </div>
-                    <p className="font-display font-semibold">{formatINR(i.price * i.qty)}</p>
+                    <p className="num font-display shrink-0 font-semibold">
+                      {formatINR(i.price * i.qty)}
+                    </p>
                   </div>
                   <div className="mt-auto flex items-center gap-3 pt-2">
-                    <div className="inline-flex items-center rounded-full border border-ink/20 text-sm">
+                    <div className="inline-flex min-h-9 items-center rounded-full border border-line text-sm">
                       <button
                         type="button"
-                        className="px-3 py-1 leading-none hover:text-ember"
+                        className="h-9 w-9 leading-none transition-colors hover:text-accent-strong"
                         onClick={() => setQty(i.slug, i.size, i.qty - 1)}
-                        aria-label="Decrease"
+                        aria-label={`Decrease quantity of ${i.name}`}
                       >
                         −
                       </button>
-                      <span className="min-w-6 text-center font-semibold">{i.qty}</span>
+                      <span className="num min-w-6 text-center font-semibold" aria-live="polite">
+                        {i.qty}
+                      </span>
                       <button
                         type="button"
-                        className="px-3 py-1 leading-none hover:text-ember"
+                        className="h-9 w-9 leading-none transition-colors hover:text-accent-strong"
                         onClick={() => setQty(i.slug, i.size, i.qty + 1)}
-                        aria-label="Increase"
+                        aria-label={`Increase quantity of ${i.name}`}
                       >
                         +
                       </button>
                     </div>
                     <button
                       type="button"
-                      className="text-xs text-ink/50 underline underline-offset-2 hover:text-magenta"
+                      className="text-xs text-fg-muted underline underline-offset-2 transition-colors hover:text-danger"
                       onClick={() => removeItem(i.slug, i.size)}
                     >
                       Remove
@@ -271,43 +291,160 @@ export default function CheckoutClient() {
             ))}
           </ul>
 
-          <section>
+          <section ref={formRef}>
             <h2 className="display text-2xl">Delivery details</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label className="input-label" htmlFor="co-name">Full name</label>
-                <input id="co-name" className="input" value={customer.name} onChange={set("name")} placeholder="Your name" autoComplete="name" />
-                {errors.name ? <p className="mt-1 text-xs text-magenta">{errors.name}</p> : null}
+                <label className="input-label" htmlFor="co-name">
+                  Full name
+                </label>
+                <input
+                  id="co-name"
+                  name="name"
+                  className="input"
+                  value={customer.name}
+                  onChange={set("name")}
+                  placeholder="Your name…"
+                  autoComplete="name"
+                  aria-invalid={!!errors.name}
+                  aria-describedby={errors.name ? "co-name-error" : undefined}
+                />
+                {errors.name ? (
+                  <p id="co-name-error" className="mt-1 text-xs text-danger">
+                    {errors.name}
+                  </p>
+                ) : null}
               </div>
               <div>
-                <label className="input-label" htmlFor="co-phone">Phone (WhatsApp preferred)</label>
-                <input id="co-phone" className="input" value={customer.phone} onChange={set("phone")} placeholder="98765 43210" inputMode="tel" autoComplete="tel" />
-                {errors.phone ? <p className="mt-1 text-xs text-magenta">{errors.phone}</p> : null}
+                <label className="input-label" htmlFor="co-phone">
+                  Phone (WhatsApp preferred)
+                </label>
+                <input
+                  id="co-phone"
+                  name="phone"
+                  className="input"
+                  value={customer.phone}
+                  onChange={set("phone")}
+                  placeholder="98765 43210…"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  aria-invalid={!!errors.phone}
+                  aria-describedby={errors.phone ? "co-phone-error" : undefined}
+                />
+                {errors.phone ? (
+                  <p id="co-phone-error" className="mt-1 text-xs text-danger">
+                    {errors.phone}
+                  </p>
+                ) : null}
               </div>
               <div>
-                <label className="input-label" htmlFor="co-email">Email</label>
-                <input id="co-email" className="input" value={customer.email} onChange={set("email")} placeholder="you@example.com" inputMode="email" autoComplete="email" />
-                {errors.email ? <p className="mt-1 text-xs text-magenta">{errors.email}</p> : null}
+                <label className="input-label" htmlFor="co-email">
+                  Email
+                </label>
+                <input
+                  id="co-email"
+                  name="email"
+                  type="email"
+                  spellCheck={false}
+                  className="input"
+                  value={customer.email}
+                  onChange={set("email")}
+                  placeholder="you@example.com…"
+                  inputMode="email"
+                  autoComplete="email"
+                  aria-invalid={!!errors.email}
+                  aria-describedby={errors.email ? "co-email-error" : undefined}
+                />
+                {errors.email ? (
+                  <p id="co-email-error" className="mt-1 text-xs text-danger">
+                    {errors.email}
+                  </p>
+                ) : null}
               </div>
               <div className="sm:col-span-2">
-                <label className="input-label" htmlFor="co-address">Address</label>
-                <input id="co-address" className="input" value={customer.address} onChange={set("address")} placeholder="House / street / area" autoComplete="street-address" />
-                {errors.address ? <p className="mt-1 text-xs text-magenta">{errors.address}</p> : null}
+                <label className="input-label" htmlFor="co-address">
+                  Address
+                </label>
+                <input
+                  id="co-address"
+                  name="address"
+                  className="input"
+                  value={customer.address}
+                  onChange={set("address")}
+                  placeholder="House / street / area…"
+                  autoComplete="street-address"
+                  aria-invalid={!!errors.address}
+                  aria-describedby={errors.address ? "co-address-error" : undefined}
+                />
+                {errors.address ? (
+                  <p id="co-address-error" className="mt-1 text-xs text-danger">
+                    {errors.address}
+                  </p>
+                ) : null}
               </div>
               <div>
-                <label className="input-label" htmlFor="co-city">City</label>
-                <input id="co-city" className="input" value={customer.city} onChange={set("city")} placeholder="City" autoComplete="address-level2" />
-                {errors.city ? <p className="mt-1 text-xs text-magenta">{errors.city}</p> : null}
+                <label className="input-label" htmlFor="co-city">
+                  City
+                </label>
+                <input
+                  id="co-city"
+                  name="city"
+                  className="input"
+                  value={customer.city}
+                  onChange={set("city")}
+                  placeholder="Hyderabad…"
+                  autoComplete="address-level2"
+                  aria-invalid={!!errors.city}
+                  aria-describedby={errors.city ? "co-city-error" : undefined}
+                />
+                {errors.city ? (
+                  <p id="co-city-error" className="mt-1 text-xs text-danger">
+                    {errors.city}
+                  </p>
+                ) : null}
               </div>
               <div>
-                <label className="input-label" htmlFor="co-state">State</label>
-                <input id="co-state" className="input" value={customer.state} onChange={set("state")} placeholder="State" autoComplete="address-level1" />
-                {errors.state ? <p className="mt-1 text-xs text-magenta">{errors.state}</p> : null}
+                <label className="input-label" htmlFor="co-state">
+                  State
+                </label>
+                <input
+                  id="co-state"
+                  name="state"
+                  className="input"
+                  value={customer.state}
+                  onChange={set("state")}
+                  placeholder="Telangana…"
+                  autoComplete="address-level1"
+                  aria-invalid={!!errors.state}
+                  aria-describedby={errors.state ? "co-state-error" : undefined}
+                />
+                {errors.state ? (
+                  <p id="co-state-error" className="mt-1 text-xs text-danger">
+                    {errors.state}
+                  </p>
+                ) : null}
               </div>
               <div>
-                <label className="input-label" htmlFor="co-zip">PIN code</label>
-                <input id="co-zip" className="input" value={customer.zip} onChange={set("zip")} placeholder="500001" inputMode="numeric" autoComplete="postal-code" />
-                {errors.zip ? <p className="mt-1 text-xs text-magenta">{errors.zip}</p> : null}
+                <label className="input-label" htmlFor="co-zip">
+                  PIN code
+                </label>
+                <input
+                  id="co-zip"
+                  name="zip"
+                  className="input"
+                  value={customer.zip}
+                  onChange={set("zip")}
+                  placeholder="500001…"
+                  inputMode="numeric"
+                  autoComplete="postal-code"
+                  aria-invalid={!!errors.zip}
+                  aria-describedby={errors.zip ? "co-zip-error" : undefined}
+                />
+                {errors.zip ? (
+                  <p id="co-zip-error" className="mt-1 text-xs text-danger">
+                    {errors.zip}
+                  </p>
+                ) : null}
               </div>
             </div>
           </section>
@@ -317,22 +454,27 @@ export default function CheckoutClient() {
         <div className="lg:sticky lg:top-24 lg:self-start">
           <div className="card p-6">
             <h2 className="font-display text-lg font-semibold">Summary</h2>
-            <dl className="mt-4 space-y-2 text-sm">
+            <dl className="num mt-4 space-y-2 text-sm">
               <div className="flex justify-between">
-                <dt className="text-ink/60">Subtotal</dt>
+                <dt className="text-fg-muted">Subtotal</dt>
                 <dd>{formatINR(total)}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-ink/60">Shipping</dt>
+                <dt className="text-fg-muted">Shipping</dt>
                 <dd>Free</dd>
               </div>
-              <div className="flex justify-between border-t border-ink/10 pt-3 text-base font-semibold">
+              <div className="flex justify-between border-t border-line pt-3 text-base font-semibold">
                 <dt>Total</dt>
                 <dd>{formatINR(total)}</dd>
               </div>
             </dl>
             {errorMsg ? (
-              <p className="mt-4 rounded-xl bg-magenta/10 px-4 py-3 text-sm text-magenta">{errorMsg}</p>
+              <p
+                className="mt-4 rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger"
+                role="alert"
+              >
+                {errorMsg}
+              </p>
             ) : null}
             <button
               type="button"
@@ -342,7 +484,7 @@ export default function CheckoutClient() {
             >
               {phase === "paying" ? "Opening Razorpay…" : `Pay ${formatINR(total)}`}
             </button>
-            <p className="mt-3 text-center text-xs text-ink/50">
+            <p className="mt-3 text-center text-xs text-fg-muted">
               Secure payment via Razorpay · UPI, cards, netbanking, wallets
             </p>
           </div>

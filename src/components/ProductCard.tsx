@@ -9,8 +9,8 @@ import { formatINR, priceOf } from "@/lib/queries";
 import type { Product } from "@/lib/types";
 
 /**
- * Listing card — per the product brief, the listing itself carries both
- * "Add to cart" and "Buy Now" alongside a size selector.
+ * Listing card — image-first, editorial. Both "Add to cart" and "Buy now"
+ * live on the card itself (product brief requirement).
  */
 export default function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
@@ -30,10 +30,10 @@ export default function ProductCard({ product }: { product: Product }) {
   });
 
   return (
-    <article className="card group flex h-full flex-col overflow-hidden">
+    <article className="group flex h-full flex-col">
       <Link
         href={`/product/${product.slug}`}
-        className="relative block aspect-[4/5] overflow-hidden bg-bone-deep"
+        className="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-bone-deep"
         aria-label={`View ${product.name}`}
       >
         {product.image_url ? (
@@ -42,32 +42,34 @@ export default function ProductCard({ product }: { product: Product }) {
             alt={product.name}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
-            className="object-cover transition duration-700 group-hover:scale-[1.04]"
+            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-ink/30">GAMANA</div>
+          <div className="flex h-full items-center justify-center text-fg-faint">GAMANA</div>
         )}
         {soldOut ? (
           <div className="absolute inset-0 flex items-center justify-center bg-ink/60">
-            <span className="label rounded-full bg-bone px-4 py-2">Sold out</span>
+            <span className="label rounded-full bg-bone px-4 py-2 text-fg">Sold out</span>
           </div>
         ) : product.quantity <= 3 ? (
-          <span className="label absolute left-3 top-3 rounded-full bg-ember px-3 py-1 text-bone">
+          <span className="label absolute left-3 top-3 rounded-full bg-accent px-3 py-1.5 text-accent-fg">
             Only {product.quantity} left
           </span>
         ) : null}
       </Link>
 
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
+      <div className="flex flex-1 flex-col pt-4">
         <div className="flex items-start justify-between gap-3">
-          <Link href={`/product/${product.slug}`} className="font-display text-base font-semibold leading-snug hover:underline">
-            {product.name}
-          </Link>
-          <p className="font-display shrink-0 text-base font-semibold">{formatINR(price)}</p>
+          <h3 className="font-display min-w-0 text-base font-semibold leading-snug">
+            <Link href={`/product/${product.slug}`} className="break-words hover:underline">
+              {product.name}
+            </Link>
+          </h3>
+          <p className="num font-display shrink-0 text-base font-semibold">{formatINR(price)}</p>
         </div>
 
         {sizes.length > 0 ? (
-          <div className="mt-3 flex flex-wrap gap-1.5">
+          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={`Size — ${product.name}`}>
             {sizes.map((s) => (
               <button
                 key={s}

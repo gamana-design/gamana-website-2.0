@@ -99,9 +99,9 @@ export default function AdminApp() {
   if (session === null) {
     return (
       <div className="mx-auto max-w-md px-4 py-16 sm:py-24">
-        <p className="label mb-2 text-ember">GAMANA studio</p>
+        <p className="label mb-2 text-accent-strong">GAMANA studio</p>
         <h1 className="display text-4xl">Owner login</h1>
-        <p className="mt-3 text-sm text-ink/60">
+        <p className="mt-3 text-sm text-fg-muted">
           This panel edits the live site. Sign in with the owner account.
         </p>
         <form onSubmit={signIn} className="card mt-8 space-y-4 p-6">
@@ -128,16 +128,16 @@ export default function AdminApp() {
             />
           </div>
           {loginError ? (
-            <p className="rounded-xl bg-magenta/10 px-4 py-3 text-sm text-magenta">{loginError}</p>
+            <p className="rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">{loginError}</p>
           ) : null}
           <button type="submit" className="btn-ink w-full" disabled={loggingIn}>
             {loggingIn ? "Signing in…" : "Sign in"}
           </button>
-          <p className="text-center text-xs text-ink/50">
+          <p className="text-center text-xs text-fg-muted">
             Public sign-ups are disabled — only the owner account can sign in.
           </p>
         </form>
-        <Link href="/" className="mt-6 block text-center text-sm text-ink/60 hover:text-ink">
+        <Link href="/" className="mt-6 block text-center text-sm text-fg-muted hover:text-ink">
           ← Back to the store
         </Link>
       </div>
@@ -149,9 +149,9 @@ export default function AdminApp() {
     <div className="mx-auto max-w-6xl px-4 pb-24 pt-10 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="label mb-1 text-ember">GAMANA studio</p>
+          <p className="label mb-1 text-accent-strong">GAMANA studio</p>
           <h1 className="display text-3xl sm:text-4xl">Owner panel</h1>
-          <p className="mt-1 text-sm text-ink/60">
+          <p className="mt-1 text-sm text-fg-muted">
             Signed in as {session.email ?? "owner"} · edits go live immediately
           </p>
         </div>
@@ -184,7 +184,7 @@ export default function AdminApp() {
             />
           </div>
           <button type="submit" className="btn-ink btn-sm">Update</button>
-          {pwMsg ? <p className="text-sm text-ink/70">{pwMsg}</p> : null}
+          {pwMsg ? <p className="text-sm text-fg">{pwMsg}</p> : null}
         </form>
       ) : null}
 
@@ -197,7 +197,7 @@ export default function AdminApp() {
             className={`-mb-px rounded-t-lg border-b-2 px-4 py-2.5 text-sm font-medium transition ${
               tab === t.id
                 ? "border-ember text-ink"
-                : "border-transparent text-ink/55 hover:text-ink"
+                : "border-transparent text-fg-muted hover:text-ink"
             }`}
           >
             {t.label}

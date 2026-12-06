@@ -4,12 +4,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/lib/cart";
-import { brand } from "@/lib/brand";
 
 const links = [
   { href: "/shop", label: "Shop" },
   { href: "/#story", label: "Story" },
-  { href: "/track", label: "Track order" },
+  { href: "/track", label: "Track" },
 ];
 
 export default function Header() {
@@ -17,42 +16,60 @@ export default function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-ink/10 bg-bone/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5" aria-label="GAMANA home">
+    <header className="sticky top-0 z-50 border-b border-line bg-bone/92 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
+        <Link
+          href="/"
+          className="flex min-h-11 items-center gap-2.5"
+          aria-label="GAMANA — home"
+        >
           <Image
             src="/images/brand/logo-glyph.png"
-            alt="GAMANA runner glyph"
+            alt=""
+            aria-hidden="true"
             width={34}
             height={16}
             className="h-4 w-auto"
             priority
           />
           <span className="wordmark text-xl leading-none">gamana</span>
-          <span className="font-telugu hidden text-sm text-ink/50 sm:inline">గమన</span>
+          <span className="font-telugu hidden text-sm text-fg-faint sm:inline" translate="no">
+            గమన
+          </span>
         </Link>
 
-        <nav className="flex items-center gap-1 sm:gap-2">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={`rounded-full px-3 py-1.5 text-sm transition hover:bg-ink/5 ${
-                pathname === l.href ? "text-ink" : "text-ink/70"
-              }`}
-            >
-              {l.label}
-            </Link>
-          ))}
+        <nav className="flex items-center gap-0.5 sm:gap-1" aria-label="Primary">
+          {links.map((l) => {
+            const active = l.href === pathname;
+            // "Story" is a home-page anchor — drop it on the tightest screens
+            const mobileHide = l.href === "/#story";
+            return (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={active ? "page" : undefined}
+                className={`relative flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm transition-colors hover:text-fg ${
+                  mobileHide ? "hidden sm:flex" : "flex"
+                } ${active ? "text-fg" : "text-fg-muted"}`}
+              >
+                {l.label}
+                {active ? (
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+                ) : null}
+              </Link>
+            );
+          })}
           <Link
             href="/checkout"
-            className="ml-1 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-1.5 text-sm text-bone transition hover:bg-ink-soft"
+            className="ml-1 inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-3.5 text-sm text-fg-inverse transition-colors hover:bg-ink-soft sm:px-4"
           >
             Bag
             <span
-              className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[0.7rem] font-semibold ${
-                ready && count > 0 ? "bg-ember text-bone" : "bg-bone/20 text-bone/80"
+              className={`num inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-xs font-semibold ${
+                ready && count > 0 ? "bg-accent text-accent-fg" : "bg-bone/20 text-fg-inverse/80"
               }`}
+              aria-live="polite"
+              aria-label={`${ready ? count : 0} items in bag`}
             >
               {ready ? count : "0"}
             </span>

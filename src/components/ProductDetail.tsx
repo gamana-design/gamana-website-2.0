@@ -39,7 +39,7 @@ export default function ProductDetail({
     return (
       <div className="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6">
         <h1 className="display text-3xl">This piece is not available</h1>
-        <p className="mt-3 text-ink/70">It may have sold out or moved to the archive.</p>
+        <p className="mt-3 text-fg-muted">It may have sold out or moved to the archive.</p>
         <Link href="/shop" className="btn-ink mt-8">
           Back to shop
         </Link>
@@ -51,7 +51,7 @@ export default function ProductDetail({
     return (
       <div className="mx-auto max-w-6xl animate-pulse px-4 py-16 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-2">
-          <div className="aspect-[4/5] rounded-3xl bg-ink/10" />
+          <div className="aspect-[4/5] rounded-2xl bg-ink/10" />
           <div className="space-y-4">
             <div className="h-8 w-2/3 rounded bg-ink/10" />
             <div className="h-5 w-1/3 rounded bg-ink/10" />
@@ -110,19 +110,21 @@ function ProductDetailInner({
     .filter(Boolean);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-12">
-      <nav className="mb-6 text-sm text-ink/50">
-        <Link href="/shop" className="hover:text-ink">
+    <div className="mx-auto max-w-6xl px-4 pb-32 pt-8 sm:px-6 sm:pt-12 lg:pb-20">
+      <nav className="mb-6 text-sm text-fg-muted" aria-label="Breadcrumb">
+        <Link href="/shop" className="hover:text-fg">
           Shop
         </Link>
-        <span className="mx-2">/</span>
-        <span className="text-ink/80">{product.name}</span>
+        <span className="mx-2" aria-hidden="true">
+          /
+        </span>
+        <span className="text-fg">{product.name}</span>
       </nav>
 
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
         {/* Gallery */}
         <div>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-bone-deep">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-bone-deep">
             {images[active] ? (
               <SmartImage
                 src={images[active]}
@@ -133,11 +135,11 @@ function ProductDetailInner({
                 className="object-cover"
               />
             ) : (
-              <div className="flex h-full items-center justify-center text-ink/30">GAMANA</div>
+              <div className="flex h-full items-center justify-center text-fg-faint">GAMANA</div>
             )}
             {soldOut ? (
               <div className="absolute inset-0 flex items-center justify-center bg-ink/60">
-                <span className="label rounded-full bg-bone px-4 py-2">Sold out</span>
+                <span className="label rounded-full bg-bone px-4 py-2 text-fg">Sold out</span>
               </div>
             ) : null}
           </div>
@@ -148,10 +150,11 @@ function ProductDetailInner({
                   key={`${src}-${i}`}
                   type="button"
                   onClick={() => setActive(i)}
-                  className={`relative aspect-square overflow-hidden rounded-xl border-2 transition ${
+                  className={`relative aspect-square min-h-11 overflow-hidden rounded-xl border-2 transition-[border-color,opacity] ${
                     active === i ? "border-ink" : "border-transparent opacity-70 hover:opacity-100"
                   }`}
-                  aria-label={`View image ${i + 1}`}
+                  aria-label={`View image ${i + 1} of ${images.length}`}
+                  aria-pressed={active === i}
                 >
                   <SmartImage src={src} alt="" fill sizes="120px" className="object-cover" />
                 </button>
@@ -163,18 +166,18 @@ function ProductDetailInner({
         {/* Details */}
         <div className="lg:pt-2">
           <h1 className="display text-3xl sm:text-4xl">{product.name}</h1>
-          <p className="font-display mt-3 text-2xl font-semibold">{formatINR(price)}</p>
+          <p className="num font-display mt-3 text-2xl font-semibold">{formatINR(price)}</p>
 
           {/* stock */}
-          <p className="mt-3 text-sm">
+          <p className="mt-3 text-sm" aria-live="polite">
             {soldOut ? (
-              <span className="font-medium text-magenta">Sold out</span>
+              <span className="font-medium text-danger">Sold out</span>
             ) : product.quantity <= 3 ? (
-              <span className="font-medium text-ember">
+              <span className="font-medium text-accent-strong">
                 Only {product.quantity} left — small batch
               </span>
             ) : (
-              <span className="text-ink/60">In stock · ships in 2–4 days across India</span>
+              <span className="text-fg-muted">In stock · ships in 2–4 days across India</span>
             )}
           </p>
 
@@ -182,9 +185,9 @@ function ProductDetailInner({
           {sizes.length > 0 ? (
             <div className="mt-7">
               <div className="mb-2 flex items-center justify-between">
-                <p className="label text-ink/60">Select size</p>
+                <p className="label text-fg-muted">Select size</p>
                 {sizeError ? (
-                  <p className="text-xs font-medium text-magenta">Choose a size first</p>
+                  <p className="text-xs font-medium text-danger">Choose a size first</p>
                 ) : null}
               </div>
               <div className="flex flex-wrap gap-2">
@@ -208,21 +211,23 @@ function ProductDetailInner({
 
           {/* quantity */}
           <div className="mt-6">
-            <p className="label mb-2 text-ink/60">Quantity</p>
-            <div className="inline-flex items-center rounded-full border border-ink/20">
+            <p className="label mb-2 text-fg-muted">Quantity</p>
+            <div className="inline-flex min-h-11 items-center rounded-full border border-line">
               <button
                 type="button"
-                className="px-4 py-2 text-lg leading-none hover:text-ember disabled:opacity-30"
+                className="h-11 w-11 text-lg leading-none transition-colors hover:text-accent-strong disabled:opacity-30"
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
                 disabled={qty <= 1}
                 aria-label="Decrease quantity"
               >
                 −
               </button>
-              <span className="min-w-8 text-center text-sm font-semibold">{qty}</span>
+              <span className="num min-w-8 text-center text-sm font-semibold" aria-live="polite">
+                {qty}
+              </span>
               <button
                 type="button"
-                className="px-4 py-2 text-lg leading-none hover:text-ember disabled:opacity-30"
+                className="h-11 w-11 text-lg leading-none transition-colors hover:text-accent-strong disabled:opacity-30"
                 onClick={() => setQty((q) => Math.min(maxQty, q + 1))}
                 disabled={qty >= maxQty}
                 aria-label="Increase quantity"
@@ -232,8 +237,8 @@ function ProductDetailInner({
             </div>
           </div>
 
-          {/* actions — both required by the brief */}
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          {/* actions — desktop/tablet inline; a sticky bar covers mobile below */}
+          <div className="mt-8 hidden gap-3 sm:flex">
             <button
               type="button"
               disabled={soldOut}
@@ -259,21 +264,56 @@ function ProductDetailInner({
             </button>
           </div>
 
-          <p className="mt-4 text-xs text-ink/50">
+          <p className="mt-4 text-xs text-fg-muted">
             Prepaid via Razorpay — UPI, cards, netbanking and wallets.
           </p>
 
           {/* description */}
           {paragraphs.length > 0 ? (
-            <div className="mt-9 border-t border-ink/10 pt-7">
-              <p className="label mb-4 text-ink/60">Details</p>
-              <div className="space-y-3.5 text-sm leading-relaxed text-ink/75">
+            <div className="mt-9 border-t border-line pt-7">
+              <p className="label mb-4 text-fg-muted">Details</p>
+              <div className="space-y-3.5 text-sm leading-relaxed text-fg-muted">
                 {paragraphs.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
               </div>
             </div>
           ) : null}
+        </div>
+      </div>
+
+      {/* sticky mobile buy bar — primary actions always reachable one-thumb */}
+      <div className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bone/95 backdrop-blur-md sm:hidden">
+        <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 pt-3">
+          {soldOut ? (
+            <p className="font-display flex-1 text-sm font-semibold text-danger">
+              Sold out — check back for the next drop
+            </p>
+          ) : (
+            <>
+              <button
+                type="button"
+                className="btn-ink flex-1"
+                onClick={() => {
+                  if (guardSize()) addItem(line());
+                }}
+              >
+                Add to cart
+              </button>
+              <button
+                type="button"
+                className="btn-ember flex-1"
+                onClick={() => {
+                  if (guardSize()) {
+                    addItem(line());
+                    router.push("/checkout");
+                  }
+                }}
+              >
+                Buy now · {formatINR(price * qty)}
+              </button>
+            </>
+          )}
         </div>
       </div>
     </div>

@@ -26,9 +26,9 @@ type AdminOrder = {
 const STATUSES = ["payment-pending", "placed", "shipped", "delivered", "cancelled"];
 
 const PAYMENT_BADGE: Record<string, string> = {
-  paid: "bg-teal/15 text-teal",
-  failed: "bg-magenta/15 text-magenta",
-  pending: "bg-gold/20 text-ink/80",
+  paid: "bg-success/15 text-success",
+  failed: "bg-magenta/15 text-danger",
+  pending: "bg-gold/25 text-fg",
 };
 
 type ItemLike = {
@@ -89,7 +89,7 @@ export default function OrdersBoard() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3">
-        <p className="text-sm text-ink/60">
+        <p className="text-sm text-fg-muted">
           Newest 100 orders. Marking an order <strong>shipped</strong> is also how the WhatsApp bot
           (once connected) notifies the customer.
         </p>
@@ -112,13 +112,13 @@ export default function OrdersBoard() {
       </div>
 
       {error ? (
-        <p className="rounded-xl bg-magenta/10 px-4 py-3 text-sm text-magenta">{error}</p>
+        <p className="rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">{error}</p>
       ) : null}
 
       {rows === null ? (
         <div className="card h-40 animate-pulse" />
       ) : shown.length === 0 ? (
-        <p className="py-8 text-center text-ink/60">No orders in this view yet.</p>
+        <p className="py-8 text-center text-fg-muted">No orders in this view yet.</p>
       ) : (
         <div className="grid gap-3">
           {shown.map((o) => {
@@ -131,12 +131,12 @@ export default function OrdersBoard() {
                   <p className="font-display font-semibold">{o.order_number}</p>
                   <span
                     className={`label rounded-full px-3 py-1 ${
-                      PAYMENT_BADGE[o.payment_status] ?? "bg-ink/10 text-ink/60"
+                      PAYMENT_BADGE[o.payment_status] ?? "bg-ink/10 text-fg-muted"
                     }`}
                   >
                     {o.payment_status}
                   </span>
-                  <span className="text-xs text-ink/50">
+                  <span className="text-xs text-fg-muted">
                     {new Date(o.created_at).toLocaleString("en-IN", {
                       dateStyle: "medium",
                       timeStyle: "short",
@@ -147,9 +147,9 @@ export default function OrdersBoard() {
                   </p>
                 </div>
 
-                <p className="mt-2 text-sm text-ink/75">{itemsSummary(o.items)}</p>
+                <p className="mt-2 text-sm text-fg/80">{itemsSummary(o.items)}</p>
 
-                <div className="mt-3 grid gap-1 text-xs text-ink/60 sm:grid-cols-2">
+                <div className="mt-3 grid gap-1 text-xs text-fg-muted sm:grid-cols-2">
                   <p>
                     {name}
                     {phone ? ` · ${phone}` : ""}
@@ -157,12 +157,12 @@ export default function OrdersBoard() {
                   </p>
                   {o.address ? <p className="truncate">{o.address}</p> : null}
                   {o.razorpay_payment_id ? (
-                    <p className="text-ink/45">Razorpay: {o.razorpay_payment_id}</p>
+                    <p className="text-fg-faint">Razorpay: {o.razorpay_payment_id}</p>
                   ) : null}
                 </div>
 
                 <div className="mt-3 flex items-center gap-3">
-                  <label className="label text-ink/50">Fulfilment</label>
+                  <label className="label text-fg-muted">Fulfilment</label>
                   <select
                     className="input max-w-48 py-1.5"
                     value={o.status}
@@ -176,7 +176,7 @@ export default function OrdersBoard() {
                     ))}
                   </select>
                   {updating === o.id ? (
-                    <span className="text-xs text-ink/50">saving…</span>
+                    <span className="text-xs text-fg-muted">saving…</span>
                   ) : null}
                 </div>
               </div>

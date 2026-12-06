@@ -75,7 +75,7 @@ export default function TeamEditor() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-ink/60">The “Who moves with us” section on the home page.</p>
+        <p className="text-sm text-fg-muted">The “Who moves with us” section on the home page.</p>
         <button
           type="button"
           className="btn-ink btn-sm shrink-0"
@@ -89,7 +89,7 @@ export default function TeamEditor() {
       </div>
 
       {error ? (
-        <p className="rounded-xl bg-magenta/10 px-4 py-3 text-sm text-magenta">{error}</p>
+        <p className="rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">{error}</p>
       ) : null}
 
       {rows === null ? (
@@ -103,14 +103,14 @@ export default function TeamEditor() {
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img src={m.photo_url} alt="" className="h-14 w-14 object-cover" />
                 ) : (
-                  <span className="font-display font-semibold text-ink/50">
+                  <span className="font-display font-semibold text-fg-muted">
                     {m.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
                   </span>
                 )}
               </div>
               <div className="min-w-0 flex-1">
                 <p className="font-display font-semibold">{m.name}</p>
-                <p className="text-xs text-ink/55">
+                <p className="text-xs text-fg-muted">
                   {m.role ?? "—"} · order {m.sort_order ?? 0}
                 </p>
               </div>
@@ -134,7 +134,7 @@ export default function TeamEditor() {
                 </button>
                 <button
                   type="button"
-                  className="btn-ghost btn-sm text-magenta"
+                  className="btn-ghost btn-sm text-danger"
                   onClick={() => remove(m)}
                 >
                   Delete
@@ -153,7 +153,7 @@ export default function TeamEditor() {
             </p>
             <button
               type="button"
-              className="text-sm text-ink/50 underline underline-offset-2"
+              className="text-sm text-fg-muted underline underline-offset-2"
               onClick={() => setDraft(null)}
             >
               Cancel
@@ -205,7 +205,7 @@ export default function TeamEditor() {
             </div>
           </div>
           {formMsg ? (
-            <p className="rounded-xl bg-magenta/10 px-4 py-3 text-sm text-magenta">{formMsg}</p>
+            <p className="rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">{formMsg}</p>
           ) : null}
           <div className="flex justify-end">
             <button type="button" className="btn-ink" onClick={save} disabled={saving}>

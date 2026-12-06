@@ -32,9 +32,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        {/* preconnect for owner-uploaded assets on Supabase Storage */}
+        <link rel="preconnect" href="https://davgdipioxtgaasoehpb.supabase.co" crossOrigin="anonymous" />
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <CartProvider>
           <Header />
-          <main className="min-h-[70vh]">{children}</main>
+          <main id="main" className="min-h-[70vh]">
+            {children}
+          </main>
           <Footer />
         </CartProvider>
       </body>

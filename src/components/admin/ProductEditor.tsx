@@ -131,7 +131,7 @@ export default function ProductEditor() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-ink/60">
+        <p className="text-sm text-fg-muted">
           Stock is manual — set the quantity you physically have. Hidden products stay out of the
           shop but keep their data.
         </p>
@@ -148,7 +148,7 @@ export default function ProductEditor() {
       </div>
 
       {error ? (
-        <p className="rounded-xl bg-magenta/10 px-4 py-3 text-sm text-magenta">{error}</p>
+        <p className="rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">{error}</p>
       ) : null}
 
       {rows === null ? (
@@ -165,7 +165,7 @@ export default function ProductEditor() {
               </div>
               <div className="min-w-0 flex-1">
                 <p className="font-display truncate font-semibold">{p.name}</p>
-                <p className="mt-0.5 text-xs text-ink/55">
+                <p className="mt-0.5 text-xs text-fg-muted">
                   {formatINR(typeof p.price === "string" ? parseFloat(p.price) : p.price)} · qty{" "}
                   {p.quantity} · /{p.slug}
                   {(p.sizes ?? []).length ? ` · ${(p.sizes ?? []).join("/")}` : ""}
@@ -173,7 +173,7 @@ export default function ProductEditor() {
               </div>
               <span
                 className={`label shrink-0 rounded-full px-3 py-1 ${
-                  p.is_active ? "bg-teal/15 text-teal" : "bg-ink/10 text-ink/60"
+                  p.is_active ? "bg-success/15 text-success" : "bg-ink/10 text-fg-muted"
                 }`}
               >
                 {p.is_active ? "live" : "hidden"}
@@ -184,7 +184,7 @@ export default function ProductEditor() {
                 </button>
                 <button
                   type="button"
-                  className="btn-ghost btn-sm text-magenta"
+                  className="btn-ghost btn-sm text-danger"
                   onClick={() => remove(p)}
                 >
                   Delete
@@ -203,7 +203,7 @@ export default function ProductEditor() {
             </p>
             <button
               type="button"
-              className="text-sm text-ink/50 underline underline-offset-2"
+              className="text-sm text-fg-muted underline underline-offset-2"
               onClick={() => setDraft(null)}
             >
               Cancel
@@ -362,7 +362,7 @@ export default function ProductEditor() {
           </div>
 
           {formMsg ? (
-            <p className="rounded-xl bg-magenta/10 px-4 py-3 text-sm text-magenta">{formMsg}</p>
+            <p className="rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">{formMsg}</p>
           ) : null}
           <div className="flex justify-end">
             <button type="button" className="btn-ink" onClick={save} disabled={saving}>
