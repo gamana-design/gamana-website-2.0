@@ -69,9 +69,15 @@ export default async function HomePage() {
   const vision = bySection("vision");
   const owner = bySection("owner");
 
+  // Lowest live price — powers the "From ₹" promo chip in the hero.
+  const priceFrom =
+    products && products.length > 0
+      ? Math.min(...products.map((p) => (typeof p.price === "string" ? parseFloat(p.price) : p.price)))
+      : null;
+
   return (
     <>
-      <Hero content={bySection("hero")} />
+      <Hero content={bySection("hero")} priceFrom={priceFrom} />
       <Marquee />
 
       {/* 01 — The Drop */}

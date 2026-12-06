@@ -170,6 +170,27 @@ body {
   transform: none;
 }
 
+/* ---------- live-drop pulse dot (disabled under reduced motion) ---------- */
+.drop-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--color-ember);
+  animation: gamana-ping 2.4s var(--ease-out-quart) infinite;
+}
+@keyframes gamana-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
 /* ---------- marquee band (pauses on hover/focus; stops under reduced motion) ---------- */
 @keyframes gamana-marquee {
   from {
@@ -198,6 +219,10 @@ body {
   }
   .marquee-track {
     animation: none;
+  }
+  .drop-dot::after {
+    animation: none;
+    opacity: 0;
   }
 }
 
