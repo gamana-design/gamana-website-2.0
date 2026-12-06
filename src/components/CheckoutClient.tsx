@@ -58,7 +58,7 @@ export default function CheckoutClient() {
     return Object.keys(e).length === 0;
   }
 
-  async function pollStatus(order: string): Promise<void> {
+  async function pollStatus(order: string, paymentId: string | null = null): Promise<void> {
     for (let i = 0; i < 12; i++) {
       await new Promise((r) => setTimeout(r, 2200));
       try {
@@ -68,7 +68,9 @@ export default function CheckoutClient() {
           setOrderStatus(data);
           if (data.payment_status === "paid") {
             setPaidDone(true);
-            setStatusMsg("Payment confirmed. Your order is placed.");
+            setStatusMsg(
+              `Payment confirmed.${paymentId ? ` Payment ID ${paymentId}.` : ""} Your order is placed.`
+            );
             return;
           }
           if (data.payment_status === "failed") {
@@ -129,7 +131,7 @@ export default function CheckoutClient() {
         order_id: session.razorpay_order_id,
         name: "GAMANA",
         description: `Order ${session.order_number}`,
-        image: "/images/brand/logo-glyph.png",
+        image: `${window.location.origin}/images/brand/logo-glyph.png`,
         prefill: {
           name: customer.name.trim(),
           email: customer.email.trim(),
@@ -141,8 +143,7 @@ export default function CheckoutClient() {
           clearBag();
           setPhase("done");
           setStatusMsg("Payment received — confirming with the studio…");
-          void r.razorpay_payment_id;
-          void pollStatus(session.order_number);
+          void pollStatus(session.order_number, r.razorpay_payment_id ?? null);
         },
         modal: {
           ondismiss: () => {
